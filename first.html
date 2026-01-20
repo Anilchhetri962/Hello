@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <style>
+    :root{
+      --primary:#1e3a8a;
+      --secondary:#f59e0b;
+      --bg:#f1f5f9;
+      --card:#ffffff;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
+
+    body{background:var(--bg);color:#111;}
+
+    /* ---------- HEADER ---------- */
+    header{
+      background:var(--primary);
+      color:#fff;
+      padding:15px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    header h1{font-size:24px;}
+
+    nav a{
+      color:#fff;
+      margin-left:20px;
+      text-decoration:none;
+      font-size:15px;
+    }
+
+    nav a:hover{color:var(--secondary);}
+
+    /* ---------- DASHBOARD ---------- */
+    .dashboard{
+      padding:40px 8%;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+      text-align:center;
+    }
+
+    .card h2{font-size:30px;color:var(--primary);}
+
+    .card p{margin-top:8px;color:#555;}
+
+    /* ---------- BOOK SECTION ---------- */
+    .section{
+      padding:40px 8%;
+    }
+
+    .section-title{
+      font-size:26px;
+      margin-bottom:20px;
+      text-align:center;
+    }
+
+    .book-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:25px;
+    }
+
+    .book{
+      background:var(--card);
+      border-radius:10px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+      overflow:hidden;
+    }
+
+    .book img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .book-info{
+      padding:15px;
+    }
+
+    .book-info h4{margin-bottom:6px;}
+
+    .status{
+      font-size:14px;
+      margin-bottom:10px;
+      color:green;
+    }
+
+    .book-info button{
+      width:100%;
+      padding:10px;
+      border:none;
+      background:var(--primary);
+      color:#fff;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    .book-info button:hover{background:#000;}
+
+    /* ---------- FORMS ---------- */
+    .form-box{
+      background:var(--card);
+      max-width:500px;
+      margin:0 auto;
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .form-box input{
+      width:100%;
+      padding:10px;
+      margin-bottom:15px;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+
+    .form-box button{
+      width:100%;
+      padding:10px;
+      background:var(--secondary);
+      border:none;
+      color:#fff;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer{
+      background:var(--primary);
+      color:#fff;
+      padding:20px 8%;
+      text-align:center;
+      margin-top:40px;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media(max-width:768px){
+      header{flex-direction:column;align-items:flex-start;}
+      nav{margin-top:10px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Library Management System</h1>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="#">Books</a>
+      <a href="#">Members</a>
+      <a href="#">Issue Book</a>
+      <a href="#">Return</a>
+    </nav>
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="dashboard">
+    <div class="card">
+      <h2>120</h2>
+      <p>Total Books</p>
+    </div>
+    <div class="card">
+      <h2>45</h2>
+      <p>Issued Books</p>
+    </div>
+    <div class="card">
+      <h2>75</h2>
+      <p>Available Books</p>
+    </div>
+    <div class="card">
+      <h2>30</h2>
+      <p>Members</p>
+    </div>
+  </section>
+
+  <!-- BOOK LIST -->
+  <section class="section">
+    <h2 class="section-title">Available Books</h2>
+    <div class="book-grid">
+      <div class="book">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" />
+        <div class="book-info">
+          <h4>Clean Code</h4>
+          <p>Author: Robert C. Martin</p>
+          <div class="status">Available</div>
+          <button>Issue Book</button>
+        </div>
+      </div>
+      <div class="book">
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" />
+        <div class="book-info">
+          <h4>Python Programming</h4>
+          <p>Author: John Zelle</p>
+          <div class="status">Available</div>
+          <button>Issue Book</button>
+        </div>
+      </div>
+      <div class="book">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66" />
+        <div class="book-info">
+          <h4>Database System</h4>
+          <p>Author: Korth</p>
+          <div class="status">Available</div>
+          <button>Issue Book</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD BOOK FORM -->
+  <section class="section">
+    <h2 class="section-title">Add New Book</h2>
+    <div class="form-box">
+      <input type="text" placeholder="Book Name" />
+      <input type="text" placeholder="Author Name" />
+      <input type="text" placeholder="Category" />
+      <button>Add Book</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Library Management System | Designed for Academic Project
+  </footer>
+
+</body>
+</html>
